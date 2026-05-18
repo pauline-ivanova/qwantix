@@ -140,6 +140,12 @@ export function generateStandardMetadata(options: StandardMetadataOptions): Part
   // Add alternate languages if provided
   Object.entries(alternateLanguages).forEach(([lang, langUrl]) => {
     languages[lang] = langUrl;
+    
+    // Auto-add regional variant if we only received the base language
+    const regional = languageToRegional[lang];
+    if (regional && !languages[regional]) {
+      languages[regional] = langUrl;
+    }
   });
   
   // Add x-default (usually pointing to English or main language)

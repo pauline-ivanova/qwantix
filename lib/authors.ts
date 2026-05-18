@@ -19,7 +19,7 @@ export const authors: Record<string, Author> = {
     slug: 'polina-ivanova',
     name: 'Polina Ivanova',
     jobTitle: 'International SEO and Digital Marketing Consultant',
-    description: 'Expert articles on SEO, content strategy, localisation, and trust-based optimisation',
+    description: 'Expert articles on international SEO, content strategy, localisation, and trust-based optimisation to help brands achieve sustainable growth.',
     bio: 'Polina is an international SEO and digital marketing consultant and the author of expert articles on SEO, content strategy, localisation, and trust-based optimisation. She writes from hands-on experience working with complex websites across multiple industries, languages, and market conditions.\n\nHer articles are designed for practitioners, founders, and marketing teams who need clear, experience-based guidance rather than generic theory.',
     expertise: [
       'SEO-led site structure and page mapping',

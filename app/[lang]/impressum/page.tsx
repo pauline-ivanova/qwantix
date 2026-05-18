@@ -51,7 +51,7 @@ const content = {
       title: 'Company Information',
       name: 'Polina Ivanova (Sole Trader)',
       tradingAs: 'Trading as Qwantix Agency',
-      address: '3F Commutation Plaza, London Road, Liverpool L3 8HR, United Kingdom',
+      address: 'Flat 165, 175 Clarence Street, Kingston upon Thames, London, KT1 1ST, United Kingdom',
       taxId: 'UTR: 5927656622',
     },
     contact: {
@@ -61,7 +61,7 @@ const content = {
     },
     responsible: {
       title: 'Responsible for Content',
-      text: 'Polina Ivanova, 3F Commutation Plaza, London Road, Liverpool L3 8HR, United Kingdom',
+      text: 'Polina Ivanova, Flat 165, 175 Clarence Street, Kingston upon Thames, London, KT1 1ST, United Kingdom',
     },
     dispute: {
       title: 'Dispute Resolution',
@@ -75,7 +75,7 @@ const content = {
       title: 'Unternehmensangaben',
       name: 'Polina Ivanova (Einzelunternehmerin)',
       tradingAs: 'Handelnd als Qwantix Agency',
-      address: '3F Commutation Plaza, London Road, Liverpool L3 8HR, Vereinigtes Königreich',
+      address: 'Flat 165, 175 Clarence Street, Kingston upon Thames, London, KT1 1ST, Vereinigtes Königreich',
       taxId: 'Steuernummer (UTR): 5927656622',
     },
     contact: {
@@ -85,7 +85,7 @@ const content = {
     },
     responsible: {
       title: 'Verantwortlich für den Inhalt',
-      text: 'Polina Ivanova, 3F Commutation Plaza, London Road, Liverpool L3 8HR, Vereinigtes Königreich',
+      text: 'Polina Ivanova, Flat 165, 175 Clarence Street, Kingston upon Thames, London, KT1 1ST, Vereinigtes Königreich',
     },
     dispute: {
       title: 'Streitbeilegung',
@@ -99,7 +99,7 @@ const content = {
       title: 'Información de la Empresa',
       name: 'Polina Ivanova (Autónoma)',
       tradingAs: 'Operando como Qwantix Agency',
-      address: '3F Commutation Plaza, London Road, Liverpool L3 8HR, Reino Unido',
+      address: 'Flat 165, 175 Clarence Street, Kingston upon Thames, London, KT1 1ST, Reino Unido',
       taxId: 'UTR: 5927656622',
     },
     contact: {
@@ -109,7 +109,7 @@ const content = {
     },
     responsible: {
       title: 'Responsable del Contenido',
-      text: 'Polina Ivanova, 3F Commutation Plaza, London Road, Liverpool L3 8HR, Reino Unido',
+      text: 'Polina Ivanova, Flat 165, 175 Clarence Street, Kingston upon Thames, London, KT1 1ST, Reino Unido',
     },
     dispute: {
       title: 'Resolución de Disputas',
@@ -123,7 +123,7 @@ const content = {
       title: 'Информация о компании',
       name: 'Polina Ivanova (Индивидуальный предприниматель)',
       tradingAs: 'Действует под брендом Qwantix Agency',
-      address: '3F Commutation Plaza, London Road, Liverpool L3 8HR, United Kingdom',
+      address: 'Flat 165, 175 Clarence Street, Kingston upon Thames, London, KT1 1ST, United Kingdom',
       taxId: 'Налоговый номер (UTR): 5927656622',
     },
     contact: {
@@ -133,7 +133,7 @@ const content = {
     },
     responsible: {
       title: 'Ответственный за контент',
-      text: 'Polina Ivanova, 3F Commutation Plaza, London Road, Liverpool L3 8HR, United Kingdom',
+      text: 'Polina Ivanova, Flat 165, 175 Clarence Street, Kingston upon Thames, London, KT1 1ST, United Kingdom',
     },
     dispute: {
       title: 'Разрешение споров',

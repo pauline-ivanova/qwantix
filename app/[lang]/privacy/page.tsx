@@ -556,7 +556,7 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
           <p>{contentLang.contact.p1}</p>
           <ul>
             <li><strong>{contentLang.contact.email}</strong> <a href="mailto:info@qwantix.agency" className="text-indigo-600 hover:underline">info@qwantix.agency</a></li>
-            <li><strong>{contentLang.contact.address}</strong> Polina Ivanova, 3F Commutation Plaza, London Road, Liverpool L3 8HR, United Kingdom</li>
+            <li><strong>{contentLang.contact.address}</strong> Polina Ivanova, Flat 165, 175 Clarence Street, Kingston upon Thames, London, KT1 1ST, United Kingdom</li>
           </ul>
         </section>
       </div>

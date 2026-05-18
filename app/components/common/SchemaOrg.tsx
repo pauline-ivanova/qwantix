@@ -22,7 +22,7 @@ export default function SchemaOrg({ lang, type = 'Organization', data }: SchemaO
       height: '180',
     },
     sameAs: [
-      'https://linkedin.com/company/qwantix',
+      'https://www.linkedin.com/company/qwantix-agency/',
       // Add other social media links
     ],
     contactPoint: {
@@ -32,9 +32,9 @@ export default function SchemaOrg({ lang, type = 'Organization', data }: SchemaO
     },
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '3F Commutation Plaza, London Road',
-      addressLocality: 'Liverpool',
-      postalCode: 'L3 8HR',
+      streetAddress: 'Flat 165, 175 Clarence Street',
+      addressLocality: 'Kingston upon Thames, London',
+      postalCode: 'KT1 1ST',
       addressCountry: 'GB',
     },
   };
