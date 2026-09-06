@@ -12,8 +12,12 @@ import path from 'path';
 // Use the primary production domain for all sitemap URLs
 const baseUrl = 'https://www.qwantix.agency';
 
-// Fixed date for all metadata as requested by the user: December 21, 2025
+// Fixed date for most sitemap entries (site-wide baseline)
 const FIXED_DATE = new Date('2025-12-21T12:00:00Z');
+
+// Legal pages updated 2026-09-06 (email_off / AI robots consistency) — fresh lastmod
+// so crawlers get a change signal (Ahrefs: "Changed pages not submitted").
+const LEGAL_LASTMOD = new Date('2026-09-06T23:00:00Z');
 
 /**
  * Maps language codes to regional variants for hreflang
@@ -297,7 +301,7 @@ export function getLegalUrls(): SitemapUrl[] {
     i18n.locales.forEach((lang) => {
       urls.push({
         url: `${baseUrl}/${lang}/${page}`,
-        lastModified: FIXED_DATE,
+        lastModified: LEGAL_LASTMOD,
         changeFrequency: 'monthly',
         priority: 0.3,
         alternates: {

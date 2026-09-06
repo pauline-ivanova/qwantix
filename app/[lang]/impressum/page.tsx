@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { InformationCircleIcon, MapPinIcon, EnvelopeIcon, PhoneIcon } from '@heroicons/react/24/outline';
 import { i18n } from '@/i18n.config';
 import { generateStandardMetadata, generateAlternateLanguages } from '@/lib/metadata-utils';
+import EmailLink from '@/app/components/common/EmailLink';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> | { lang: string } }): Promise<Metadata> {
   const resolvedParams = params instanceof Promise ? await params : params;
@@ -205,9 +206,7 @@ export default async function ImpressumPage({ params }: { params: Promise<{ lang
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="flex items-center gap-3 p-4 bg-white rounded-lg border border-gray-200">
                 <EnvelopeIcon className="w-5 h-5 text-indigo-600" />
-                <a href="mailto:info@qwantix.agency" className="text-gray-700 hover:text-indigo-600 transition-colors">
-                  info@qwantix.agency
-                </a>
+                <EmailLink className="text-gray-700 hover:text-indigo-600 transition-colors" />
               </div>
               <div className="flex items-center gap-3 p-4 bg-white rounded-lg border border-gray-200">
                 <PhoneIcon className="w-5 h-5 text-indigo-600" />

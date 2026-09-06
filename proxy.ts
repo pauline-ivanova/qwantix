@@ -32,6 +32,7 @@ export function proxy(request: NextRequest) {
   if (
     pathname.startsWith('/sitemap') ||
     pathname.startsWith('/robots.txt') ||
+    pathname.startsWith('/ai.txt') ||
     pathname.startsWith('/favicon') ||
     pathname.startsWith('/icon')
   ) {
@@ -76,10 +77,10 @@ export const config = {
      * - _next/image (image optimization files)
      * - images (image files)
      * - favicon.ico, favicon.png, icon.png, icon.ico (favicons)
-     * - robots.txt (robots file)
+     * - robots.txt / ai.txt (crawler policy files)
      * - sitemap (all sitemap files: sitemap.xml, sitemap-*.xml, etc.)
      */
-    "/((?!api|_next/static|_next/image|images|favicon\\.ico|favicon\\.png|icon\\.png|icon\\.ico|robots\\.txt|sitemap).*)",
+    "/((?!api|_next/static|_next/image|images|favicon\\.ico|favicon\\.png|icon\\.png|icon\\.ico|robots\\.txt|ai\\.txt|sitemap).*)",
   ],
 };
 

@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { UserIcon, ChatBubbleBottomCenterTextIcon, SpeakerWaveIcon, EyeIcon } from '@heroicons/react/24/outline';
 import { i18n } from '@/i18n.config';
 import { generateStandardMetadata, generateAlternateLanguages } from '@/lib/metadata-utils';
+import EmailLink from '@/app/components/common/EmailLink';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> | { lang: string } }): Promise<Metadata> {
   const resolvedParams = params instanceof Promise ? await params : params;
@@ -226,9 +227,10 @@ export default async function AccessibilityPage({ params }: { params: Promise<{ 
                   {item.includes('@') ? (
                     <>
                       {item.split(': ')[0]}:{' '}
-                      <a href={`mailto:${item.split(': ')[1]}`} className="underline hover:text-indigo-700 transition-colors">
-                        {item.split(': ')[1]}
-                      </a>
+                      <EmailLink
+                        email={item.split(': ')[1]}
+                        className="underline hover:text-indigo-700 transition-colors"
+                      />
                     </>
                   ) : (
                     item

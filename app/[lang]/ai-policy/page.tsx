@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { CpuChipIcon, ShieldCheckIcon, EyeIcon, ChatBubbleBottomCenterTextIcon } from '@heroicons/react/24/outline';
 import { i18n } from '@/i18n.config';
 import { generateStandardMetadata, generateAlternateLanguages } from '@/lib/metadata-utils';
+import EmailLink from '@/app/components/common/EmailLink';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> | { lang: string } }): Promise<Metadata> {
   const resolvedParams = params instanceof Promise ? await params : params;
@@ -137,9 +138,7 @@ export default async function AIPolicyPage({ params }: { params: Promise<{ lang:
             </h2>
             <p className="text-indigo-800">
               If you have any questions about our use of AI or our data protection practices, please contact us at{' '}
-              <a href="mailto:info@qwantix.agency" className="font-semibold underline hover:text-indigo-700">
-                info@qwantix.agency
-              </a>.
+              <EmailLink className="font-semibold underline hover:text-indigo-700" />.
             </p>
           </section>
         </div>

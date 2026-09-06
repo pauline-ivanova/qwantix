@@ -1,25 +1,70 @@
 # ai.txt for Qwantix Agency
-# Controls how AI models and crawlers interact with our content
+# Aligns with robots.txt Content-Signal: search=yes, ai-train=no, use=reference
+#
+# AI *search / user* agents may reference public pages for answers with attribution.
+# AI *training / extended* scrapers are disallowed site-wide.
 
 User-agent: GPTBot
-Disallow: /admin/
-Disallow: /api/
-
-User-agent: ChatGPT-User
-Allow: /blog/
-Allow: /services/
+Disallow: /
 
 User-agent: Google-Extended
-Allow: /
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Anthropic-AI
+Disallow: /
 
 User-agent: CCBot
 Disallow: /
 
-User-agent: Anthropic-AI
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: DeepseekBot
+Disallow: /
+
+User-agent: DeepSeekBot
+Disallow: /
+
+User-agent: xAI-Bot
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+# Browse / search assistants (not model training) — public content OK
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: OAI-SearchBot
 Allow: /
 
 # Content usage policy
-# We allow AI models to crawl our public blog posts and service pages 
-# for indexing and summarization purposes, provided that attribution 
-# is given to Qwantix Agency.
-
+# Search and real-time AI answers: allowed with attribution to Qwantix Agency.
+# Training or fine-tuning on our content: not permitted (EU DSM Dir. Art. 4 reservation).

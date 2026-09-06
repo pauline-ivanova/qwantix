@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { InformationCircleIcon } from '@heroicons/react/24/outline';
 import { i18n } from '@/i18n.config';
 import { generateStandardMetadata, generateAlternateLanguages } from '@/lib/metadata-utils';
+import EmailLink from '@/app/components/common/EmailLink';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> | { lang: string } }): Promise<Metadata> {
   const resolvedParams = params instanceof Promise ? await params : params;
@@ -366,7 +367,7 @@ export default async function CookiesPolicyPage({ params }: { params: Promise<{ 
           <p>{contentLang.consent.p1}</p>
           <p>
             {contentLang.consent.p2}{' '}
-            <a href="mailto:info@qwantix.agency" className="text-indigo-600 hover:underline">info@qwantix.agency</a>.
+            <EmailLink className="text-indigo-600 hover:underline" />.
           </p>
         </section>
 
@@ -379,9 +380,7 @@ export default async function CookiesPolicyPage({ params }: { params: Promise<{ 
           <h2 className="text-2xl font-semibold mb-4 text-gray-900">{contentLang.contact.title}</h2>
           <p>
             {contentLang.contact.p1}{' '}
-            <a href="mailto:info@qwantix.agency" className="text-indigo-600 hover:underline">
-              info@qwantix.agency
-            </a>
+            <EmailLink className="text-indigo-600 hover:underline" />
           </p>
         </section>
       </div>

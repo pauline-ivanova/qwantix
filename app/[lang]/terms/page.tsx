@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { ShieldCheckIcon, ScaleIcon, DocumentTextIcon, GlobeAltIcon } from '@heroicons/react/24/outline';
 import { i18n } from '@/i18n.config';
 import { generateStandardMetadata, generateAlternateLanguages } from '@/lib/metadata-utils';
+import EmailLink from '@/app/components/common/EmailLink';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> | { lang: string } }): Promise<Metadata> {
   const resolvedParams = params instanceof Promise ? await params : params;
@@ -220,7 +221,7 @@ export default async function TermsPage({ params }: { params: Promise<{ lang: st
               Governing Law
             </h3>
             <p className="text-indigo-800">
-              For any legal inquiries regarding these terms, please contact Polina Ivanova at <a href="mailto:info@qwantix.agency" className="underline font-semibold">info@qwantix.agency</a>.
+              For any legal inquiries regarding these terms, please contact Polina Ivanova at <EmailLink className="underline font-semibold" />.
             </p>
           </div>
         </div>

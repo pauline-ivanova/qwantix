@@ -3,6 +3,7 @@ import { ShieldCheckIcon, InformationCircleIcon, LockClosedIcon, EnvelopeIcon } 
 import { getDictionary } from '@/lib/dictionaries';
 import { i18n } from '@/i18n.config';
 import { generateStandardMetadata, generateAlternateLanguages } from '@/lib/metadata-utils';
+import EmailLink from '@/app/components/common/EmailLink';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> | { lang: string } }): Promise<Metadata> {
   const resolvedParams = params instanceof Promise ? await params : params;
@@ -532,9 +533,7 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
           </ul>
           <p className="mt-4">
             {contentLang.yourRights.p2}{' '}
-            <a href="mailto:info@qwantix.agency" className="text-indigo-600 hover:underline">
-              info@qwantix.agency
-            </a>
+            <EmailLink className="text-indigo-600 hover:underline" />
           </p>
         </section>
 
@@ -555,7 +554,7 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
           </h2>
           <p>{contentLang.contact.p1}</p>
           <ul>
-            <li><strong>{contentLang.contact.email}</strong> <a href="mailto:info@qwantix.agency" className="text-indigo-600 hover:underline">info@qwantix.agency</a></li>
+            <li><strong>{contentLang.contact.email}</strong> <EmailLink className="text-indigo-600 hover:underline" /></li>
             <li><strong>{contentLang.contact.address}</strong> Polina Ivanova, Flat 165, 175 Clarence Street, Kingston upon Thames, London, KT1 1ST, United Kingdom</li>
           </ul>
         </section>
