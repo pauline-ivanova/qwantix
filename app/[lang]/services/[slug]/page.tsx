@@ -10,6 +10,7 @@ import ProcessSteps from '@/app/components/blocks/ProcessSteps';
 import MarkdownContent from '@/app/components/mdx/MarkdownContent';
 import JsonLd, { generateServiceSchema, generateBreadcrumbSchema, generateFAQSchema } from '@/app/components/common/JsonLd';
 import { generateStandardMetadata, generateAlternateLanguages } from '@/lib/metadata-utils';
+import { getAbsoluteAssetUrl, getServiceCoverPath } from '@/lib/covers';
 
 const componentsMap: { [key: string]: React.ComponentType<any> } = {
   FeatureList,
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.qwantix.agency';
   const currentUrl = `${baseUrl}/${resolvedParams.lang}/services/${resolvedParams.slug}`;
   const alternateLanguages = generateAlternateLanguages(resolvedParams.lang, `/${resolvedParams.lang}/services/${resolvedParams.slug}`);
-  const ogImageUrl = `${baseUrl}/api/og/service/${resolvedParams.slug}?lang=${resolvedParams.lang}`;
+  const ogImageUrl = getAbsoluteAssetUrl(getServiceCoverPath(resolvedParams.lang, resolvedParams.slug), baseUrl);
 
   return {
     ...generateStandardMetadata({
@@ -47,7 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
       keywords: [frontmatter.category, 'digital marketing', 'SEO', 'PPC', 'social media marketing'],
       language: resolvedParams.lang,
       alternateLanguages,
-      image: ogImageUrl, // Use dynamic OG image
+      image: ogImageUrl,
     }),
   };
 }

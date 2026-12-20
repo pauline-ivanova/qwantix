@@ -32,8 +32,7 @@ const nextConfig = {
     ],
     localPatterns: [
       {
-        pathname: '/api/og/**',
-        search: '**',
+        pathname: '/images/**',
       },
     ],
     unoptimized: false,
@@ -58,7 +57,7 @@ const nextConfig = {
   poweredByHeader: false, // Remove X-Powered-By header
   reactStrictMode: true,
   // Optimize production builds
-  productionBrowserSourceMaps: true, // Enable source maps for better debugging
+  productionBrowserSourceMaps: false,
   // Turbopack configuration (Next.js 16+)
   turbopack: {},
   // Security Headers

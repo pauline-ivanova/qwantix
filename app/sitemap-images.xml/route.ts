@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getAllPosts } from '@/lib/posts';
 import { getAllServiceSlugs } from '@/lib/services';
 import { i18n } from '@/i18n.config';
+import { getBlogCoverPath, getDefaultOgPath, getServiceCoverPath } from '@/lib/covers';
 
 // Use the canonical domain for all image sitemap URLs
 const baseUrl = 'https://www.qwantix.agency';
@@ -22,7 +23,7 @@ export async function GET() {
   // Add OG image for homepage (each language)
   i18n.locales.forEach((lang) => {
     imageUrls.push({
-      loc: `${baseUrl}/images/og-image.jpg`,
+      loc: `${baseUrl}${getDefaultOgPath()}`,
       caption: lang === 'es' 
         ? 'Qwantix Agency - Marketing Digital'
         : lang === 'de'
@@ -39,7 +40,7 @@ export async function GET() {
     const posts = getAllPosts(lang);
     posts.forEach((post) => {
       imageUrls.push({
-        loc: `${baseUrl}/api/og/blog/${post.slug}?lang=${lang}`,
+        loc: `${baseUrl}${getBlogCoverPath(lang, post.slug)}`,
         caption: post.excerpt || post.title,
         title: post.title,
       });
@@ -50,7 +51,7 @@ export async function GET() {
   const services = getAllServiceSlugs();
   services.forEach(({ params }) => {
     imageUrls.push({
-      loc: `${baseUrl}/api/og/service/${params.slug}?lang=${params.lang}`,
+      loc: `${baseUrl}${getServiceCoverPath(params.lang, params.slug)}`,
       caption: `Service: ${params.slug}`,
       title: params.slug.replace(/-/g, ' '),
     });

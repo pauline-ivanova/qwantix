@@ -17,6 +17,7 @@ import { findRelatedContent, extractKeywords } from '@/lib/internal-linking';
 import { getAuthor } from '@/lib/authors';
 import Link from 'next/link';
 import { BriefcaseIcon } from '@heroicons/react/24/outline';
+import { getAbsoluteAssetUrl, getBlogCoverPath } from '@/lib/covers';
 
 // Category gradient colors matching the color scheme
 function getCategoryGradient(category: string): { from: string; to: string; radial: string } {
@@ -107,7 +108,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     }
   });
 
-  const ogImageUrl = `${baseUrl}/api/og/blog/${slug}?lang=${lang}`;
+  const ogImageUrl = getAbsoluteAssetUrl(getBlogCoverPath(lang, slug), baseUrl);
 
   const baseMetadata = generateStandardMetadata({
     title: post.frontmatter.title,
@@ -117,7 +118,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     keywords: [post.frontmatter.category || 'digital marketing', 'SEO', 'blog'],
     language: lang,
     alternateLanguages,
-    image: ogImageUrl, // Use dynamic OG image
+    image: ogImageUrl,
   });
 
   return {

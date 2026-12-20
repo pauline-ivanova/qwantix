@@ -54,17 +54,8 @@ export function proxy(request: NextRequest) {
     );
   }
 
-  // Locale is present in the path, pass it down so RootLayout can set <html lang>
-  const localeFromPath = pathname.split('/')[1] || i18n.defaultLocale;
-  const resolvedLocale = i18n.locales.includes(localeFromPath as any) ? localeFromPath : i18n.defaultLocale;
-  const requestHeaders = new Headers(request.headers);
-  requestHeaders.set('x-qwantix-locale', resolvedLocale);
-
-  return NextResponse.next({
-    request: {
-      headers: requestHeaders,
-    },
-  });
+  // Locale is already in the path; HtmlLangSetter updates <html lang> on the client.
+  return NextResponse.next();
 }
 
 export const config = {

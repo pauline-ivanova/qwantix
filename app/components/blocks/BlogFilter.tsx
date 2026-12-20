@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { getBlogCoverPath } from '@/lib/covers';
 
 type Post = {
   slug: string;
@@ -85,12 +86,11 @@ export default function BlogFilter({ posts, lang }: BlogFilterProps) {
                   <Link href={`/${lang}/blog/${post.slug}`}>
                     <div className="aspect-[16/9] w-full rounded-2xl bg-gray-100 dark:bg-gray-800 sm:aspect-[2/1] lg:aspect-[3/2] overflow-hidden relative">
                       <Image
-                        src={`/api/og/blog/${post.slug}?lang=${lang}`}
+                        src={getBlogCoverPath(lang, post.slug)}
                         alt={post.title}
                         fill
                         className="object-cover"
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        unoptimized
                       />
                     </div>
                   </Link>
